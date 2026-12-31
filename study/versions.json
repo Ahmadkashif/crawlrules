@@ -1,0 +1,31 @@
+{
+ "random": {
+  "pairs": 2000,
+  "rules differ in text": 1879,
+  "of these no change in meaning": 459,
+  "kinds of change": 2426,
+  "found by probing": 1498,
+  "walk finished": 2000
+ },
+ "drupal": {
+  "pairs": 4,
+  "rules differ in text": 4,
+  "of these no change in meaning": 0,
+  "kinds of change": 64,
+  "found by probing": 64,
+  "walk finished": 4
+ },
+ "ai.robots.txt": {
+  "pairs": 58,
+  "rules differ in text": 55,
+  "of these no change in meaning": 0,
+  "kinds of change": 66,
+  "found by probing": 66,
+  "walk finished": 58
+ },
+ "names": {
+  "in the last version": 210,
+  "that Google's reader reads differently": 9,
+  "version": "v2.4"
+ }
+}

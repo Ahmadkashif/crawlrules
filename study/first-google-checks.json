@@ -1,0 +1,105 @@
+{
+ "checks in the file": 145,
+ "read by our script": 142,
+ "of the standard": 72,
+ "tools": {
+  "crawlrules --google": {
+   "all": 141,
+   "standard": 71,
+   "wrong in": {
+    "ID_Encoding": 1
+   }
+  },
+  "crawlrules, the standard": {
+   "all": 138,
+   "standard": 69,
+   "wrong in": {
+    "ID_LineSyntax_Line": 1,
+    "ID_Encoding": 2,
+    "GoogleOnly_IndexHTMLisDirectory": 1
+   }
+  },
+  "protego": {
+   "all": 131,
+   "standard": 63,
+   "wrong in": {
+    "ID_LineSyntax_Groups_OtherRules": 1,
+    "ID_UserAgentValueCaseInsensitive": 6,
+    "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+    "ID_Encoding": 2
+   }
+  },
+  "Python 3.12.3": {
+   "all": 88,
+   "standard": 50,
+   "wrong in": {
+    "ID_LineSyntax_Line": 1,
+    "ID_LineSyntax_Groups": 5,
+    "ID_UserAgentValueCaseInsensitive": 6,
+    "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+    "ID_LongestMatch": 5,
+    "ID_Encoding": 4,
+    "ID_SpecialCharacters": 1,
+    "GoogleOnly_IndexHTMLisDirectory": 1,
+    "GoogleOnly_DocumentationChecks": 29
+   }
+  },
+  "Python 3.13.16": {
+   "all": 129,
+   "standard": 62,
+   "wrong in": {
+    "ID_LineSyntax_Line": 1,
+    "ID_UserAgentValueCaseInsensitive": 6,
+    "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+    "ID_LongestMatch": 1,
+    "ID_Encoding": 2,
+    "GoogleOnly_IndexHTMLisDirectory": 1
+   }
+  },
+  "Python 3.14.8": {
+   "all": 129,
+   "standard": 62,
+   "wrong in": {
+    "ID_LineSyntax_Line": 1,
+    "ID_UserAgentValueCaseInsensitive": 6,
+    "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+    "ID_LongestMatch": 1,
+    "ID_Encoding": 2,
+    "GoogleOnly_IndexHTMLisDirectory": 1
+   }
+  },
+  "Python 3.15.0": {
+   "all": 129,
+   "standard": 62,
+   "wrong in": {
+    "ID_LineSyntax_Line": 1,
+    "ID_UserAgentValueCaseInsensitive": 6,
+    "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+    "ID_LongestMatch": 1,
+    "ID_Encoding": 2,
+    "GoogleOnly_IndexHTMLisDirectory": 1
+   }
+  },
+  "always allow": {
+   "all": 75,
+   "standard": 38,
+   "wrong in": {
+    "GoogleOnly_SystemTest": 1,
+    "ID_LineSyntax_Line": 2,
+    "ID_LineSyntax_Groups": 5,
+    "ID_LineSyntax_Groups_OtherRules": 4,
+    "ID_REPLineNamesCaseInsensitive": 3,
+    "ID_UserAgentValueCaseInsensitive": 6,
+    "GoogleOnly_AcceptUserAgentUpToFirstSpace": 1,
+    "ID_GlobalGroups_Secondary": 1,
+    "ID_AllowDisallow_Value_CaseSensitive": 1,
+    "ID_LongestMatch": 6,
+    "ID_Encoding": 3,
+    "ID_SpecialCharacters": 3,
+    "GoogleOnly_IndexHTMLisDirectory": 2,
+    "GoogleOnly_LineTooLong": 1,
+    "GoogleOnly_DocumentationChecks": 28
+   }
+  }
+ }
+}
