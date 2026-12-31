@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-31",
+ "python": "3.12.3",
+ "asked": [
+  {
+   "file": "User-agent: *\nDisallow: /\nAllow: /news/",
+   "robot": "ExampleBot",
+   "url": "https://site.example/news/today",
+   "python": false
+  },
+  {
+   "file": "User-agent: *\nDisallow: /*.pdf$",
+   "robot": "ExampleBot",
+   "url": "https://site.example/menu.pdf",
+   "python": true
+  },
+  {
+   "file": "User-agent: *\nDisallow: /tmp/\n\nUser-agent: ExampleBot\nDisallow: /old/",
+   "robot": "ExampleBot",
+   "url": "https://site.example/tmp/a",
+   "python": true
+  },
+  {
+   "file": "User-agent: ExampleBot\nDisallow: /a/\n\nUser-agent: ExampleBot\nDisallow: /b/",
+   "robot": "ExampleBot",
+   "url": "https://site.example/b/1",
+   "python": true
+  }
+ ],
+ "checks": {
+  "checks in the file": 145,
+  "read by our script": 142,
+  "of the standard": 72,
+  "tools": {
+   "crawlrules --google": {
+    "all": 142,
+    "standard": 72,
+    "wrong in": {}
+   },
+   "crawlrules, the standard": {
+    "all": 137,
+    "standard": 68,
+    "wrong in": {
+     "ID_LineSyntax_Line": 1,
+     "ID_Encoding": 3,
+     "GoogleOnly_IndexHTMLisDirectory": 1
+    }
+   },
+   "protego": {
+    "all": 130,
+    "standard": 62,
+    "wrong in": {
+     "ID_LineSyntax_Groups_OtherRules": 1,
+     "ID_UserAgentValueCaseInsensitive": 6,
+     "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+     "ID_Encoding": 3
+    }
+   },
+   "Python 3.12.3": {
+    "all": 88,
+    "standard": 50,
+    "wrong in": {
+     "ID_LineSyntax_Line": 1,
+     "ID_LineSyntax_Groups": 5,
+     "ID_UserAgentValueCaseInsensitive": 6,
+     "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+     "ID_LongestMatch": 5,
+     "ID_Encoding": 4,
+     "ID_SpecialCharacters": 1,
+     "GoogleOnly_IndexHTMLisDirectory": 1,
+     "GoogleOnly_DocumentationChecks": 29
+    }
+   },
+   "Python 3.13.16": {
+    "all": 128,
+    "standard": 61,
+    "wrong in": {
+     "ID_LineSyntax_Line": 1,
+     "ID_UserAgentValueCaseInsensitive": 6,
+     "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+     "ID_LongestMatch": 1,
+     "ID_Encoding": 3,
+     "GoogleOnly_IndexHTMLisDirectory": 1
+    }
+   },
+   "Python 3.14.8": {
+    "all": 128,
+    "standard": 61,
+    "wrong in": {
+     "ID_LineSyntax_Line": 1,
+     "ID_UserAgentValueCaseInsensitive": 6,
+     "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+     "ID_LongestMatch": 1,
+     "ID_Encoding": 3,
+     "GoogleOnly_IndexHTMLisDirectory": 1
+    }
+   },
+   "Python 3.15.0": {
+    "all": 128,
+    "standard": 61,
+    "wrong in": {
+     "ID_LineSyntax_Line": 1,
+     "ID_UserAgentValueCaseInsensitive": 6,
+     "GoogleOnly_AcceptUserAgentUpToFirstSpace": 2,
+     "ID_LongestMatch": 1,
+     "ID_Encoding": 3,
+     "GoogleOnly_IndexHTMLisDirectory": 1
+    }
+   },
+   "always allow": {
+    "all": 75,
+    "standard": 38,
+    "wrong in": {
+     "GoogleOnly_SystemTest": 1,
+     "ID_LineSyntax_Line": 2,
+     "ID_LineSyntax_Groups": 5,
+     "ID_LineSyntax_Groups_OtherRules": 4,
+     "ID_REPLineNamesCaseInsensitive": 3,
+     "ID_UserAgentValueCaseInsensitive": 6,
+     "GoogleOnly_AcceptUserAgentUpToFirstSpace": 1,
+     "ID_GlobalGroups_Secondary": 1,
+     "ID_AllowDisallow_Value_CaseSensitive": 1,
+     "ID_LongestMatch": 6,
+     "ID_Encoding": 3,
+     "ID_SpecialCharacters": 3,
+     "GoogleOnly_IndexHTMLisDirectory": 2,
+     "GoogleOnly_LineTooLong": 1,
+     "GoogleOnly_DocumentationChecks": 28
+    }
+   }
+  }
+ },
+ "versions": {
+  "random": {
+   "pairs": 2000,
+   "rules differ in text": 1879,
+   "of these no change in meaning": 459,
+   "kinds of change": 2426,
+   "found by probing": 1498,
+   "walk finished": 2000
+  },
+  "drupal": {
+   "pairs": 4,
+   "rules differ in text": 4,
+   "of these no change in meaning": 0,
+   "kinds of change": 64,
+   "found by probing": 64,
+   "walk finished": 4
+  },
+  "ai.robots.txt": {
+   "pairs": 58,
+   "rules differ in text": 55,
+   "of these no change in meaning": 0,
+   "kinds of change": 66,
+   "found by probing": 66,
+   "walk finished": 58
+  },
+  "names": {
+   "in the last version": 210,
+   "that Google's reader reads differently": 9,
+   "version": "v2.4"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+# robots.txt of a small shop, after
+User-agent: *
+Disallow: /cart
+Disallow: /search
+Disallow: /search/
+Allow: /search/about
+Disallow: /*.pdf
+
+User-agent: GPTBot
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /old/

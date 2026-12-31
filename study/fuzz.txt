@@ -1,0 +1,4 @@
+200000 random files: 200000 the same as Google's reader in answer and deciding line; 11644 blocked, 20895 with a deciding line; 30 s
+600 pairs of files, 333 with a change, 781 addresses tried on each: 317 kinds of change found by trying, 0 missed by the comparison, 0 reported wrongly; 13 s
+50 pairs of files, 26 with a change, 19531 addresses tried on each: 29 kinds of change found by trying, 0 missed by the comparison, 0 reported wrongly; 62 s
+Google's program agrees with 142 of 142

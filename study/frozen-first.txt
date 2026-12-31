@@ -1,0 +1,2 @@
+78049815473f1fa88bb8801bfcbb8519a79548c6f45217e298f12614ced0a2c3  src/crawlrules/reader.py
+fcc2adc974350f5d3a137e6d05dd82bed309476ac8dd9cefcf3defb59d08270a  src/crawlrules/compare.py

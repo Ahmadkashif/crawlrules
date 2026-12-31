@@ -1,0 +1,25 @@
+[project]
+name = "crawlrules"
+version = "0.1.0"
+description = "Reads robots.txt by the written standard, shows the line that decided, and lists what changed between two versions"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+crawlrules = "crawlrules.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crawlrules"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

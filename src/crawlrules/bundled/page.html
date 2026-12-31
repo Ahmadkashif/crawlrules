@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>crawlrules</title>
+<style>
+:root{--ink:#17212b;--soft:#55636f;--bg:#dfe7ec;--paper:#fff;--no:#b3261e;--nobg:#fbdcd8;--ok:#0b6b57;--okbg:#c9ecdf;--line:#b8c5cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Charter,"Bitstream Charter","Iowan Old Style",Georgia,"DejaVu Serif",serif}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(31px,4.8vw,54px);line-height:1.08;margin:44px 0 14px;max-width:19ch;letter-spacing:-.015em}
+.lead{max-width:62ch;margin:0 0 26px}
+.who{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px}
+.who button{font:inherit;font-size:20px;background:none;border:0;border-bottom:3px solid transparent;padding:4px 0;color:var(--soft);cursor:pointer}
+.who button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:700}
+button:focus-visible{outline:3px solid #2b6fb3;outline-offset:3px}
+.say{font-size:22px;margin:0 0 18px;max-width:58ch;min-height:2.9em;line-height:1.4}
+.tri{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:18px;align-items:start}
+.file{background:var(--paper);box-shadow:0 1px 0 var(--line);padding:14px 0 18px}
+.file h2{font-size:17px;margin:0 0 8px;padding:0 16px}
+.file ol{list-style:none;margin:0;padding:0;font:14px/1.75 ui-monospace,"DejaVu Sans Mono",Menlo,monospace}
+.file li{display:flex;gap:12px;padding:0 12px 0 0;min-height:1.75em;color:#64727d}
+.file li span{flex:0 0 32px;text-align:right}.file li code{font:inherit;overflow-wrap:anywhere}
+.file li.on{color:var(--ink)}.file li.no{background:var(--nobg);color:var(--ink)}.file li.ok{background:var(--okbg);color:var(--ink)}
+.mid button{display:block;width:100%;text-align:left;font:inherit;border:0;padding:12px 16px;margin:0 0 8px;cursor:pointer;color:var(--ink);background:#eff4f6}
+.mid b{display:block;font-size:17px}.mid code{font:700 20px/1.3 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;overflow-wrap:anywhere}
+.mid .no b{color:var(--no)}.mid .ok b{color:var(--ok)}
+.mid button.no[aria-pressed=true]{background:var(--nobg)}.mid button.ok[aria-pressed=true]{background:var(--okbg)}
+.mid small{display:block;font-size:15px;color:var(--soft);line-height:1.4;margin-top:2px}
+.mid p{margin:0;padding:12px 16px;background:#eff4f6}
+section{margin:60px 0 0}section h2{font-size:30px;line-height:1.2;margin:0 0 10px}section p{max-width:66ch;margin:0 0 14px}
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;margin-top:20px}
+.ask pre{margin:0 0 8px;background:var(--paper);padding:12px 16px;font:14px/1.65 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ask p{margin:0}.ask .no{color:var(--no)}.ask .ok{color:var(--ok)}
+.bars{margin:18px 0;padding:0;list-style:none;max-width:860px}
+.bars li{display:grid;grid-template-columns:15em 1fr 6.5em;gap:14px;align-items:center;margin:0 0 7px}
+.bars i{display:block;height:18px;background:#8ea3b1}.bars li:first-child i{background:var(--ink)}.bars em{font-style:normal;font-variant-numeric:tabular-nums}
+footer{margin:52px 0;color:var(--soft);font-size:16px}
+@media(max-width:860px){.tri,.asks{grid-template-columns:1fr}.mid{order:-1}.say{min-height:0;font-size:20px}.bars li{grid-template-columns:1fr auto;gap:0 12px;margin-bottom:12px}.bars i{grid-row:2;grid-column:1/3}}
+</style></head><body><main class="wrap">
+<h1>What did that robots.txt edit really change?</h1>
+<p class="lead">A robots.txt file tells robots which pages of a site they may fetch. crawlrules compares two versions by meaning. It finds every way in which the answers differ, for each robot, and gives an address for each.</p>
+<div class="who" id="who" role="group" aria-label="Robot"></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="tri"><div class="file"><h2>Before</h2><ol id="old"></ol></div><div class="mid" id="mid"></div><div class="file"><h2>After</h2><ol id="new"></ol></div></div>
+<section><h2>Which line decided?</h2><p>For one address, it names the line that decided and why. It also says when Python's own reader would answer differently. These are answers of Python 3.12.3, which many systems still have.</p><div class="asks" id="asks"></div></section>
+<section><h2>Checked against Google's own reader</h2>
+<p>Google publishes the program with which its crawler reads robots.txt, and a file of checks. These are the right answers out of <span id="n"></span> checks that could be read from that file.</p><ul class="bars" id="bars"></ul>
+<p>Newer Pythons are much better than 3.12.3. In its normal mode crawlrules follows the written standard, RFC 9309, and differs from Google's reader on five checks. In those, Google forgives a missing colon, treats index.html as the folder, or doesn't convert percent signs.</p>
+<p>With <code>--google</code>, it gave the same answer and the same deciding line as Google's program on 200,000 random files. The comparison was tested on 650 random pairs of files, by trying up to 19,531 short addresses on each. It missed none of the changes that this found.</p></section>
+<section><h2>What to keep in mind</h2><p>robots.txt is a request, not a lock. A robot can ignore it, and some have rules of their own. crawlrules reads files that you give it and fetches nothing. It uses no language model.</p></section>
+<footer>The shop files were written for this page. Recorded on {{DATE}}.</footer></main>
+<script>
+const D={{DATA}},$=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
+const SAY={Bingbot:'Bingbot got a group of its own. A robot follows only its own group, so all the general rules no longer count for it.',Googlebot:'Googlebot was added above the rule that shuts out GPTBot. Now it is shut out too.','Any other robot':'Two characters were taken away, a slash and a dollar sign, and more pages are blocked than before. The new line 5 changes nothing.',GPTBot:'Nothing changes for GPTBot, whatever the address.'};
+let bot=D.bots[0],at=0;
+function file(id,text,on,rule){$(id).replaceChildren(...text.replace(/\n$/,'').split('\n').map((l,i)=>{const k=i+1,e=el('li',undefined,rule&&rule.line===k?(rule.allow?'ok':'no'):on.includes(k)?'on':'');e.append(el('span',k),el('code',l));return e}))}
+function draw(){const c=bot.changes[at];[...$('who').children].forEach((b,i)=>b.setAttribute('aria-pressed',D.bots[i]===bot));$('say').textContent=SAY[bot.name];
+ file('old',D.old,bot.lines[0],c&&c.before);file('new',D.new,bot.lines[1],c&&c.after);
+ $('mid').replaceChildren(...(bot.changes.length?bot.changes.map((c,i)=>{const no=c.now==='blocked',b=el('button',undefined,no?'no':'ok');b.setAttribute('aria-pressed',i===at);const w=no?c.after:c.before;
+  b.append(el('b',no?'Now blocked':'Now open'),el('code',c.example),el('small',no?`by line ${w.line} of the new file`:`line ${w.line} of the old file blocked it`));b.onclick=()=>{at=i;draw();$('mid').children[i].focus()};return b}):[el('p','No address gets another answer.')]))}
+D.bots.forEach(b=>{const e=el('button',b.name);e.onclick=()=>{bot=b;at=0;draw()};$('who').append(e)});draw();
+D.asked.forEach(q=>{const d=el('div',undefined,'ask'),p=el('p');d.append(el('pre',q.file));const w=a=>el('strong',a?'allowed':'blocked',a?'ok':'no');
+ p.append(el('span',`${q.robot} asks for ${new URL(q.url).pathname}: `),w(q.allowed),el('span',q.decided_by?`. Line ${q.decided_by.line} decides, because ${q.why}. `:`. The robot has its own group, and ${q.why}. `),el('span','Python 3.12.3 says '),w(q.python),el('span','.'));d.append(p);$('asks').append(d)});
+const t=D.checks.tools,n=D.checks['read by our script'];$('n').textContent=n;
+[['crawlrules --google','crawlrules, as Google reads'],['crawlrules, the standard','crawlrules, the standard'],['protego','protego, a Python package'],['Python 3.14.8','Python 3.14.8'],['Python 3.12.3','Python 3.12.3']].forEach(([k,l])=>{const e=el('li'),i=el('i');i.style.width=t[k].all/n*100+'%';e.append(el('span',l),i,el('em',`${t[k].all} of ${n}`));$('bars').append(e)});
+</script></body></html>
